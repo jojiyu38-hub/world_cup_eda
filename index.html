@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WC26 Bets — World Cup 2026 Betting</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #F0A500;
+      --green: #1D9E75;
+      --red: #E24B4A;
+      --bg1: #1a1a1a;
+      --bg2: #242424;
+      --bg3: #2e2e2e;
+      --border: rgba(255,255,255,0.1);
+      --text-primary: #f0f0f0;
+      --text-secondary: #a0a0a0;
+      --text-tertiary: #666;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --success-bg: rgba(29,158,117,0.15);
+      --success-text: #1D9E75;
+      --warning-bg: rgba(240,165,0,0.15);
+      --warning-text: #F0A500;
+      --danger-bg: rgba(226,75,74,0.15);
+      --danger-text: #E24B4A;
+      --info-bg: rgba(55,138,221,0.15);
+      --info-text: #378ADD;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #111; color: var(--text-primary); min-height: 100vh; }
+    .app { max-width: 720px; margin: 0 auto; min-height: 100vh; background: var(--bg3); }
+    .header { background: var(--bg1); border-bottom: 0.5px solid var(--border); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
+    .logo { font-size: 15px; font-weight: 500; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+    .logo .ball { width: 22px; height: 22px; background: var(--text-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .logo .ball i { font-size: 13px; color: var(--bg1); }
+    .user-bar { display: flex; align-items: center; gap: 10px; }
+    .coins-badge { display: flex; align-items: center; gap: 5px; background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 5px 10px; font-size: 13px; font-weight: 500; color: var(--text-primary); }
+    .coins-badge i { color: var(--gold); font-size: 15px; }
+    .btn-sm { font-size: 12px; padding: 5px 12px; border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--bg1); color: var(--text-primary); cursor: pointer; display: flex; align-items: center; gap: 4px; }
+    .btn-sm:hover { background: var(--bg2); }
+    .nav { display: flex; border-bottom: 0.5px solid var(--border); background: var(--bg1); padding: 0 20px; }
+    .nav-tab { padding: 10px 16px; font-size: 13px; font-weight: 400; color: var(--text-secondary); cursor: pointer; border-bottom: 2px solid transparent; transition: .15s; }
+    .nav-tab.active { color: var(--text-primary); font-weight: 500; border-bottom-color: var(--text-primary); }
+    .nav-tab:hover:not(.active) { color: var(--text-primary); }
+    .content { padding: 16px 20px; }
+    .reg-wrap { max-width: 380px; margin: 40px auto; }
+    .reg-card { background: var(--bg1); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 28px; }
+    .reg-card h2 { font-size: 17px; font-weight: 500; margin-bottom: 4px; color: var(--text-primary); }
+    .reg-card p { font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; }
+    .form-field { margin-bottom: 14px; }
+    .form-field label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; }
+    .form-field input { width: 100%; padding: 8px 10px; border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--bg2); color: var(--text-primary); font-size: 14px; font-family: inherit; }
+    .form-field input:focus { outline: none; border-color: var(--green); }
+    .btn-primary { width: 100%; padding: 10px; background: var(--text-primary); color: var(--bg1); border: none; border-radius: var(--radius-md); font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 4px; }
+    .btn-primary:hover { opacity: .85; }
+    .coins-grant { display: flex; align-items: center; gap: 8px; background: var(--bg2); border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 16px; font-size: 13px; color: var(--text-secondary); }
+    .coins-grant i { color: var(--gold); font-size: 18px; }
+    .coins-grant strong { color: var(--text-primary); }
+    .matches-section h3 { font-size: 13px; font-weight: 500; color: var(--text-secondary); margin: 16px 0 8px; text-transform: uppercase; letter-spacing: .05em; }
+    .match-card { background: var(--bg1); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; margin-bottom: 8px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+    .team-side { display: flex; flex-direction: column; align-items: flex-start; }
+    .team-side.right { align-items: flex-end; }
+    .team-flag { font-size: 20px; line-height: 1; }
+    .team-name { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-top: 2px; }
+    .team-odds { font-size: 11px; color: var(--text-secondary); margin-top: 1px; }
+    .match-date { font-size: 11px; color: var(--text-secondary); }
+    .vs-badge { font-size: 11px; font-weight: 500; color: var(--text-tertiary); background: var(--bg2); padding: 3px 8px; border-radius: var(--radius-md); }
+    .match-venue { font-size: 10px; color: var(--text-tertiary); text-align: center; }
+    .bet-row { display: flex; gap: 6px; margin-top: 10px; grid-column: 1/-1; }
+    .bet-btn { flex: 1; padding: 7px 4px; border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--bg2); color: var(--text-primary); font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; transition: .15s; }
+    .bet-btn:hover { background: var(--bg3); border-color: var(--green); }
+    .bet-btn.selected { background: var(--success-bg); border-color: var(--green); color: var(--success-text); }
+    .bet-btn .pct { font-size: 10px; color: var(--text-secondary); margin-left: 2px; }
+    .bet-btn.selected .pct { color: var(--success-text); }
+    .amount-row { grid-column: 1/-1; display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+    .amount-row label { font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+    .amount-row input { flex: 1; padding: 6px 8px; border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--bg2); color: var(--text-primary); font-size: 12px; font-family: inherit; }
+    .place-bet-btn { padding: 6px 14px; background: var(--green); color: #fff; border: none; border-radius: var(--radius-md); font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .place-bet-btn:hover { opacity: .85; }
+    .win-info { font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+    .live-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-right: 4px; }
+    .live-label { font-size: 11px; color: var(--red); font-weight: 500; }
+    .score-display { font-size: 16px; font-weight: 500; color: var(--text-primary); background: var(--bg2); padding: 4px 10px; border-radius: var(--radius-md); }
+    .kickoff-badge { font-size: 11px; background: var(--info-bg); color: var(--info-text); border-radius: var(--radius-md); padding: 2px 7px; display: inline-block; margin-bottom: 2px; }
+    .lb-card { background: var(--bg1); border: 0.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 8px; }
+    .lb-row { padding: 10px 16px; display: grid; grid-template-columns: 28px 1fr auto auto; align-items: center; gap: 10px; border-bottom: 0.5px solid var(--border); }
+    .lb-row:last-child { border-bottom: none; }
+    .lb-row:hover { background: var(--bg2); }
+    .rank { font-size: 13px; font-weight: 500; color: var(--text-tertiary); text-align: center; }
+    .rank.top1 { color: var(--gold); }
+    .rank.top2 { color: #B0B0B0; }
+    .rank.top3 { color: #CD7F32; }
+    .user-info { display: flex; flex-direction: column; }
+    .user-info .uname { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+    .user-info .ustats { font-size: 11px; color: var(--text-secondary); }
+    .user-coins { font-size: 14px; font-weight: 500; color: var(--text-primary); display: flex; align-items: center; gap: 4px; }
+    .user-coins i { color: var(--gold); font-size: 14px; }
+    .win-rate { font-size: 11px; padding: 3px 8px; border-radius: var(--radius-md); background: var(--success-bg); color: var(--success-text); }
+    .bet-history-card { background: var(--bg1); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .bh-left { display: flex; flex-direction: column; gap: 3px; }
+    .bh-match { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+    .bh-pick { font-size: 12px; color: var(--text-secondary); }
+    .bh-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .bh-amount { font-size: 13px; font-weight: 500; color: var(--text-primary); display: flex; align-items: center; gap: 3px; }
+    .bh-amount i { color: var(--gold); font-size: 13px; }
+    .badge-pending { font-size: 11px; padding: 2px 8px; border-radius: var(--radius-md); background: var(--warning-bg); color: var(--warning-text); }
+    .badge-won { font-size: 11px; padding: 2px 8px; border-radius: var(--radius-md); background: var(--success-bg); color: var(--success-text); }
+    .badge-lost { font-size: 11px; padding: 2px 8px; border-radius: var(--radius-md); background: var(--danger-bg); color: var(--danger-text); }
+    .empty-state { text-align: center; padding: 48px 20px; color: var(--text-secondary); font-size: 13px; }
+    .empty-state i { font-size: 32px; margin-bottom: 10px; display: block; color: var(--text-tertiary); }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--text-primary); color: var(--bg1); padding: 10px 20px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500; z-index: 100; opacity: 0; transition: opacity .3s; pointer-events: none; white-space: nowrap; }
+    .toast.show { opacity: 1; }
+    .filter-bar { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+    .filter-pill { padding: 5px 12px; border: 0.5px solid var(--border); border-radius: 20px; font-size: 12px; cursor: pointer; background: var(--bg1); color: var(--text-secondary); }
+    .filter-pill.active { background: var(--text-primary); color: var(--bg1); border-color: var(--text-primary); }
+    .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 16px; }
+    .stat-box { background: var(--bg1); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 10px 12px; }
+    .stat-box .slabel { font-size: 11px; color: var(--text-secondary); margin-bottom: 3px; }
+    .stat-box .sval { font-size: 17px; font-weight: 500; color: var(--text-primary); }
+    .stat-box .sval.gold { color: var(--gold); }
+    .potential { font-size: 11px; color: var(--text-secondary); }
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .section-title { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+    .polymarket-note { font-size: 11px; color: var(--text-tertiary); text-align: center; margin-top: 8px; }
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="header">
+    <div class="logo">
+      <div class="ball"><i class="ti ti-ball-football"></i></div>
+      WC26 Bets
+    </div>
+    <div class="user-bar" id="headerRight">
+      <button class="btn-sm" onclick="showView('register')"><i class="ti ti-login"></i> Sign in</button>
+    </div>
+  </div>
+
+  <nav class="nav" id="navBar" style="display:none">
+    <div class="nav-tab active" onclick="switchTab('matches')" id="tab-matches">Matches</div>
+    <div class="nav-tab" onclick="switchTab('mybets')" id="tab-mybets">My Bets</div>
+    <div class="nav-tab" onclick="switchTab('leaderboard')" id="tab-leaderboard">Leaderboard <i class="ti ti-trophy" style="font-size:12px;margin-left:2px"></i></div>
+  </nav>
+
+  <div class="content" id="mainContent">
+    <!-- Register -->
+    <div id="view-register" class="reg-wrap">
+      <div class="reg-card">
+        <h2>Join WC26 Bets</h2>
+        <p>ฟรี ไม่ใช้เงินจริง เดิมพันด้วย digital coins</p>
+        <div class="coins-grant">
+          <i class="ti ti-coin"></i>
+          <span>รับ <strong>1,000 coins</strong> ฟรีทันทีที่สมัคร</span>
+        </div>
+        <div class="form-field">
+          <label>Username</label>
+          <input type="text" id="regName" placeholder="เช่น GoalMaster99" />
+        </div>
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" />
+        </div>
+        <div class="form-field">
+          <label>ทีมโปรด</label>
+          <input type="text" id="regTeam" placeholder="เช่น Brazil" />
+        </div>
+        <button class="btn-primary" onclick="doRegister()">สมัครและรับ 1,000 coins</button>
+      </div>
+    </div>
+
+    <!-- Matches -->
+    <div id="view-matches" style="display:none">
+      <div class="filter-bar" id="groupFilters"></div>
+      <div id="matchList"></div>
+    </div>
+
+    <!-- My Bets -->
+    <div id="view-mybets" style="display:none">
+      <div class="stats-row" id="betStats"></div>
+      <div class="section-header"><span class="section-title">ประวัติการเดิมพัน</span></div>
+      <div id="betList"></div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div id="view-leaderboard" style="display:none">
+      <div id="lbContent"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const COINS_START = 1000;
+let state = { user: null, coins: COINS_START, bets: [], activeGroup: 'All' };
+
+const TEAMS = {
+  'Mexico':{flag:'🇲🇽',odds:0.04},'South Africa':{flag:'🇿🇦',odds:0.005},
+  'South Korea':{flag:'🇰🇷',odds:0.02},'Switzerland':{flag:'🇨🇭',odds:0.015},
+  'Qatar':{flag:'🇶🇦',odds:0.004},'Canada':{flag:'🇨🇦',odds:0.007},
+  'Belgium':{flag:'🇧🇪',odds:0.02},'Brazil':{flag:'🇧🇷',odds:0.09},
+  'Morocco':{flag:'🇲🇦',odds:0.03},'Haiti':{flag:'🇭🇹',odds:0.003},
+  'Scotland':{flag:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',odds:0.008},'USA':{flag:'🇺🇸',odds:0.025},
+  'Paraguay':{flag:'🇵🇾',odds:0.006},'Australia':{flag:'🇦🇺',odds:0.008},
+  'Turkey':{flag:'🇹🇷',odds:0.012},'Argentina':{flag:'🇦🇷',odds:0.10},
+  'Senegal':{flag:'🇸🇳',odds:0.01},'Spain':{flag:'🇪🇸',odds:0.162},
+  'Norway':{flag:'🇳🇴',odds:0.03},'France':{flag:'🇫🇷',odds:0.16},
+  'Japan':{flag:'🇯🇵',odds:0.02},'England':{flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',odds:0.11},
+  'Iran':{flag:'🇮🇷',odds:0.004},'Germany':{flag:'🇩🇪',odds:0.08},
+  'Colombia':{flag:'🇨🇴',odds:0.02},'Portugal':{flag:'🇵🇹',odds:0.10},
+  'Serbia':{flag:'🇷🇸',odds:0.01},'Netherlands':{flag:'🇳🇱',odds:0.04},
+  'Uruguay':{flag:'🇺🇾',odds:0.02},'Croatia':{flag:'🇭🇷',odds:0.015},
+  'DR Congo':{flag:'🇨🇩',odds:0.003},
+};
+
+const MATCHES = [
+  {id:1,group:'A',home:'Mexico',away:'South Africa',date:'12 มิ.ย. 02:00',venue:'Mexico City',score:null,live:false,done:false,kickoffNote:'คืนนี้ 02:00 น.'},
+  {id:2,group:'A',home:'South Korea',away:'Switzerland',date:'12 มิ.ย.',venue:'Guadalajara',score:null,live:false,done:false},
+  {id:3,group:'B',home:'Canada',away:'Belgium',date:'13 มิ.ย.',venue:'Toronto',score:null,live:false,done:false},
+  {id:4,group:'C',home:'Brazil',away:'Morocco',date:'13 มิ.ย.',venue:'New York',score:null,live:false,done:false},
+  {id:5,group:'C',home:'Haiti',away:'Scotland',date:'13 มิ.ย.',venue:'Boston',score:null,live:false,done:false},
+  {id:6,group:'D',home:'USA',away:'Paraguay',date:'12 มิ.ย.',venue:'Los Angeles',score:'1–1',live:true,done:false},
+  {id:7,group:'D',home:'Australia',away:'Turkey',date:'14 มิ.ย.',venue:'Vancouver',score:null,live:false,done:false},
+  {id:8,group:'E',home:'Spain',away:'Norway',date:'14 มิ.ย.',venue:'Dallas',score:null,live:false,done:false},
+  {id:9,group:'F',home:'France',away:'Japan',date:'15 มิ.ย.',venue:'Miami',score:null,live:false,done:false},
+  {id:10,group:'G',home:'Argentina',away:'Senegal',date:'15 มิ.ย.',venue:'Chicago',score:null,live:false,done:false},
+  {id:11,group:'H',home:'England',away:'Iran',date:'16 มิ.ย.',venue:'Boston',score:null,live:false,done:false},
+  {id:12,group:'I',home:'Germany',away:'Colombia',date:'16 มิ.ย.',venue:'Philadelphia',score:null,live:false,done:false},
+  {id:13,group:'J',home:'Portugal',away:'Serbia',date:'17 มิ.ย.',venue:'Atlanta',score:null,live:false,done:false},
+  {id:14,group:'K',home:'Netherlands',away:'Uruguay',date:'17 มิ.ย.',venue:'Houston',score:null,live:false,done:false},
+  {id:15,group:'L',home:'Croatia',away:'DR Congo',date:'18 มิ.ย.',venue:'Seattle',score:null,live:false,done:false},
+];
+
+const LEADERBOARD = [
+  {name:'FootballOracle',flag:'🇧🇷',coins:3850,bets:12,wins:9,fav:'Brazil'},
+  {name:'TacticsGuru',flag:'🇦🇷',coins:3120,bets:10,wins:7,fav:'Argentina'},
+  {name:'GoalMachine',flag:'🇪🇸',coins:2740,bets:11,wins:7,fav:'Spain'},
+  {name:'MatchWizard',flag:'🇫🇷',coins:2310,bets:9,wins:6,fav:'France'},
+  {name:'BetKing99',flag:'🇵🇹',coins:1980,bets:8,wins:5,fav:'Portugal'},
+  {name:'PitchProphet',flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',coins:1760,bets:7,wins:4,fav:'England'},
+];
+
+function getOdds(team){const t=TEAMS[team];if(!t||!t.odds)return 5;return Math.max(1.1,parseFloat((1/t.odds*0.92).toFixed(1)));}
+function getPct(team){const t=TEAMS[team];return t?Math.round(t.odds*100):1;}
+
+function showView(v){
+  ['register','matches','mybets','leaderboard'].forEach(x=>{const el=document.getElementById('view-'+x);if(el)el.style.display='none';});
+  const target=document.getElementById('view-'+v);if(target)target.style.display='block';
+  ['matches','mybets','leaderboard'].forEach(x=>{const t=document.getElementById('tab-'+x);if(t)t.classList.toggle('active',x===v);});
+  if(v==='matches')renderMatches();
+  if(v==='mybets')renderMyBets();
+  if(v==='leaderboard')renderLeaderboard();
+}
+function switchTab(v){showView(v);}
+
+function doRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  if(!name||!email){showToast('กรุณากรอก username และ email ก่อนนะครับ');return;}
+  state.user=name;state.coins=COINS_START;
+  document.getElementById('navBar').style.display='flex';
+  document.getElementById('headerRight').innerHTML=`
+    <div class="coins-badge"><i class="ti ti-coin"></i><span id="coinDisplay">${state.coins.toLocaleString()}</span></div>
+    <button class="btn-sm" onclick="showView('mybets')"><i class="ti ti-user"></i> ${name}</button>`;
+  setupGroupFilters();showView('matches');showToast('ยินดีต้อนรับ '+name+'! รับ 1,000 coins แล้ว');
+}
+
+function setupGroupFilters(){
+  const groups=['All','A','B','C','D','E','F','G','H','I','J','K','L','Live'];
+  const bar=document.getElementById('groupFilters');
+  bar.innerHTML=groups.map(g=>`<button class="filter-pill${g==='All'?' active':''}" onclick="filterGroup('${g}')" id="gf-${g}">${g==='Live'?'<span class="live-dot"></span> Live':g==='All'?'ทั้งหมด':'กลุ่ม '+g}</button>`).join('');
+}
+
+function filterGroup(g){
+  state.activeGroup=g;
+  document.querySelectorAll('.filter-pill').forEach(p=>p.classList.remove('active'));
+  document.getElementById('gf-'+g).classList.add('active');
+  renderMatches();
+}
+
+function renderMatches(){
+  const el=document.getElementById('matchList');
+  const g=state.activeGroup;
+  let filtered=MATCHES.filter(m=>{if(g==='All')return true;if(g==='Live')return m.live;return m.group===g;});
+  if(!filtered.length){el.innerHTML='<div class="empty-state"><i class="ti ti-calendar-off"></i>ไม่มีนัดในกลุ่มนี้</div>';return;}
+  let html='';let lastGroup=null;
+  filtered.forEach(m=>{
+    if(g==='All'&&m.group!==lastGroup){html+=`<div class="matches-section"><h3>กลุ่ม ${m.group}</h3></div>`;lastGroup=m.group;}
+    const ho=getOdds(m.home),ao=getOdds(m.away);
+    const drawOdds=Math.max(2.2,parseFloat(((ho+ao)/2.8).toFixed(1)));
+    const hPct=getPct(m.home),aPct=getPct(m.away);
+    const existing=state.bets.find(b=>b.matchId===m.id);
+    const sel=existing?existing.pick:null;
+    const scoreHTML=m.live
+      ?`<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span class="live-label"><span class="live-dot"></span>LIVE</span><div class="score-display">${m.score}</div></div>`
+      :m.done
+        ?`<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:10px;color:var(--text-tertiary)">FT</span><div class="score-display">${m.score}</div></div>`
+        :`<div style="display:flex;flex-direction:column;align-items:center;gap:3px">${m.kickoffNote?`<span class="kickoff-badge">${m.kickoffNote}</span>`:`<span class="match-date">${m.date}</span>`}<span class="vs-badge">vs</span><span class="match-venue">${m.venue}</span></div>`;
+    const canBet=!m.done&&!m.live;
+    const betSection=canBet?`
+      <div class="bet-row">
+        <button class="bet-btn${sel==='home'?' selected':''}" onclick="selectPick(${m.id},'home')" id="pick-${m.id}-home">
+          <span>${m.home.split(' ')[0]}</span> <span style="font-weight:500">${ho}x</span><span class="pct">${hPct}%</span>
+        </button>
+        <button class="bet-btn${sel==='draw'?' selected':''}" onclick="selectPick(${m.id},'draw')" id="pick-${m.id}-draw">
+          เสมอ <span style="font-weight:500">${drawOdds}x</span>
+        </button>
+        <button class="bet-btn${sel==='away'?' selected':''}" onclick="selectPick(${m.id},'away')" id="pick-${m.id}-away">
+          <span>${m.away.split(' ')[0]}</span> <span style="font-weight:500">${ao}x</span><span class="pct">${aPct}%</span>
+        </button>
+      </div>
+      <div class="amount-row" id="amountRow-${m.id}" style="display:none">
+        <label>Coins:</label>
+        <input type="number" id="amt-${m.id}" min="10" max="${state.coins}" value="50" step="10" oninput="updatePotential(${m.id})" />
+        <span class="win-info" id="pot-${m.id}">ได้: —</span>
+        <button class="place-bet-btn" onclick="placeBet(${m.id})">วางเดิมพัน</button>
+      </div>`
+      :existing
+        ?`<div class="bet-row"><div style="padding:6px 10px;font-size:12px;color:var(--success-text)"><i class="ti ti-check"></i> เดิมพันแล้ว: ${existing.team}</div></div>`
+        :`<div class="bet-row"><div style="padding:6px 10px;font-size:12px;color:var(--text-secondary)"><span class="live-label"><span class="live-dot"></span>กำลังแข่ง</span> ปิดรับเดิมพัน</div></div>`;
+    html+=`<div class="match-card" id="match-${m.id}">
+      <div class="team-side"><div class="team-flag">${TEAMS[m.home]?.flag||'🏳️'}</div><div class="team-name">${m.home}</div><div class="team-odds">~${hPct}% ชนะ</div></div>
+      ${scoreHTML}
+      <div class="team-side right"><div class="team-flag">${TEAMS[m.away]?.flag||'🏳️'}</div><div class="team-name">${m.away}</div><div class="team-odds">~${aPct}% ชนะ</div></div>
+      ${betSection}
+    </div>`;
+  });
+  el.innerHTML=html;
+}
+
+function selectPick(matchId,pick){
+  if(state.bets.find(b=>b.matchId===matchId))return;
+  ['home','draw','away'].forEach(p=>{const b=document.getElementById(`pick-${matchId}-${p}`);if(b)b.classList.toggle('selected',p===pick);});
+  const row=document.getElementById('amountRow-'+matchId);
+  if(row){row.style.display='flex';updatePotential(matchId);}
+  window._pendingPick=window._pendingPick||{};
+  window._pendingPick[matchId]=pick;
+}
+
+function updatePotential(matchId){
+  const pick=window._pendingPick?.[matchId];if(!pick)return;
+  const amt=parseInt(document.getElementById('amt-'+matchId)?.value||0);
+  const m=MATCHES.find(x=>x.id===matchId);if(!m)return;
+  const ho=getOdds(m.home),ao=getOdds(m.away);
+  const drawOdds=Math.max(2.2,parseFloat(((ho+ao)/2.8).toFixed(1)));
+  const odds=pick==='home'?ho:pick==='away'?ao:drawOdds;
+  const pot=Math.round(amt*odds);
+  const el=document.getElementById('pot-'+matchId);
+  if(el)el.textContent=`ได้: ${pot.toLocaleString()} coins`;
+}
+
+function placeBet(matchId){
+  const pick=window._pendingPick?.[matchId];
+  if(!pick){showToast('เลือกผลก่อนนะครับ');return;}
+  const amt=parseInt(document.getElementById('amt-'+matchId)?.value||0);
+  if(!amt||amt<10){showToast('เดิมพันขั้นต่ำ 10 coins');return;}
+  if(amt>state.coins){showToast('coins ไม่พอครับ!');return;}
+  const m=MATCHES.find(x=>x.id===matchId);
+  const ho=getOdds(m.home),ao=getOdds(m.away);
+  const drawOdds=Math.max(2.2,parseFloat(((ho+ao)/2.8).toFixed(1)));
+  const odds=pick==='home'?ho:pick==='away'?ao:drawOdds;
+  const teamName=pick==='home'?m.home:pick==='away'?m.away:'เสมอ';
+  state.coins-=amt;
+  state.bets.push({matchId,pick,amount:amt,odds:parseFloat(odds),team:teamName,match:`${m.home} vs ${m.away}`,date:m.date,status:'pending'});
+  updateCoinDisplay();
+  showToast(`วางเดิมพันแล้ว: ${amt} coins ทีม ${teamName}`);
+  const matchEl=document.getElementById('match-'+matchId);
+  if(matchEl){
+    const betRow=matchEl.querySelector('.bet-row');
+    if(betRow)betRow.innerHTML=`<div style="padding:6px 10px;font-size:12px;color:var(--success-text)"><i class="ti ti-check"></i> เดิมพัน ${amt} coins ทีม <strong>${teamName}</strong> @ ${odds}x → อาจได้ ${Math.round(amt*odds).toLocaleString()} coins</div>`;
+    const amtRow=document.getElementById('amountRow-'+matchId);
+    if(amtRow)amtRow.style.display='none';
+  }
+}
+
+function updateCoinDisplay(){const el=document.getElementById('coinDisplay');if(el)el.textContent=state.coins.toLocaleString();}
+
+function renderMyBets(){
+  const statsEl=document.getElementById('betStats');
+  const listEl=document.getElementById('betList');
+  const potential=state.bets.reduce((s,b)=>s+Math.round(b.amount*b.odds),0);
+  statsEl.innerHTML=`
+    <div class="stat-box"><div class="slabel">ยอดเหรียญ</div><div class="sval gold">${state.coins.toLocaleString()} <i class="ti ti-coin" style="font-size:14px;color:var(--gold)"></i></div></div>
+    <div class="stat-box"><div class="slabel">เดิมพันแล้ว</div><div class="sval">${state.bets.length} นัด</div></div>
+    <div class="stat-box"><div class="slabel">อาจได้รับ</div><div class="sval">${potential.toLocaleString()}</div></div>`;
+  if(!state.bets.length){listEl.innerHTML='<div class="empty-state"><i class="ti ti-ticket-off"></i>ยังไม่มีการเดิมพัน ไปเลือกนัดได้เลย!</div>';return;}
+  listEl.innerHTML=[...state.bets].reverse().map(b=>`
+    <div class="bet-history-card">
+      <div class="bh-left">
+        <div class="bh-match">${b.match}</div>
+        <div class="bh-pick">เลือก: ${b.team} @ ${b.odds}x</div>
+        <div class="potential">อาจได้: ${Math.round(b.amount*b.odds).toLocaleString()} coins</div>
+      </div>
+      <div class="bh-right">
+        <div class="bh-amount"><i class="ti ti-coin"></i>${b.amount}</div>
+        <span class="badge-${b.status}">${b.status==='pending'?'รอผล':b.status==='won'?'ชนะ':'แพ้'}</span>
+      </div>
+    </div>`).join('');
+}
+
+function renderLeaderboard(){
+  const el=document.getElementById('lbContent');
+  const userEntry=state.user?{name:state.user,flag:'⭐',coins:state.coins,bets:state.bets.length,wins:0,fav:''}:null;
+  let combined=[...LEADERBOARD];
+  if(userEntry){combined.push(userEntry);combined.sort((a,b)=>b.coins-a.coins);}
+  const rankIcons=['🥇','🥈','🥉'];
+  const ranks=['top1','top2','top3'];
+  el.innerHTML=`
+    <div class="section-header" style="margin-bottom:12px">
+      <span class="section-title">ตารางอันดับ</span>
+      <span style="font-size:12px;color:var(--text-secondary)">${combined.length} ผู้เล่น</span>
+    </div>
+    <div class="lb-card">
+      ${combined.map((u,i)=>{
+        const isMe=state.user&&u.name===state.user;
+        const wr=u.bets?Math.round((u.wins/u.bets)*100):0;
+        return `<div class="lb-row" style="${isMe?'background:var(--info-bg)':''}">
+          <div class="rank ${ranks[i]||''}">${i<3?rankIcons[i]:i+1}</div>
+          <div class="user-info">
+            <div class="uname">${u.flag} ${u.name}${isMe?' (คุณ)':''}</div>
+            <div class="ustats">${u.bets} เดิมพัน${u.fav?' · โปรด: '+u.fav:''}</div>
+          </div>
+          ${u.bets>0?`<span class="win-rate">${wr}% ชนะ</span>`:'<span></span>'}
+          <div class="user-coins"><i class="ti ti-coin"></i>${u.coins.toLocaleString()}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <p class="polymarket-note">อัตราต่อรองจาก Polymarket · อัปเดตทุกชั่วโมง</p>`;
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+showView('register');
+</script>
+</body>
+</html>
